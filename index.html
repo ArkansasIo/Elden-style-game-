@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinderveil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="c" tabindex="0"></canvas>
+
+<div id="hud" hidden>
+  <div id="hudCore">
+    <div class="bars">
+      <div class="bar hp" id="hpBar"><i id="hpFill"></i><b id="hpLoss"></b></div>
+      <div class="bar st" id="stBar"><i id="stFill"></i></div>
+      <div id="buffs"></div>
+    </div>
+    <div id="cross">
+      <div class="cs up"></div>
+      <div class="cs lt" id="csL"></div>
+      <div class="cs rt" id="csR"></div>
+      <div class="cs dn" id="csQ"></div>
+      <div class="qname" id="qName"></div>
+    </div>
+    <div id="emberGain"></div>
+    <div class="embers"><span class="glyph"></span><span id="emberN">0</span></div>
+  </div>
+  <div id="loot"></div>
+  <div id="saveIc"></div>
+  <div id="bossBar" hidden>
+    <div class="bname"><span id="bossName"></span><span id="bossDmg"></span></div>
+    <div class="bar"><i id="bossFill"></i><b id="bossLoss"></b></div>
+  </div>
+  <div id="prompt" hidden></div>
+  <div id="toast"></div>
+  <div id="ebars"></div>
+  <div id="lockDot"></div>
+</div>
+<div id="hurt"></div>
+<div id="area"><h2 id="areaName"></h2></div>
+<div id="bigText"><h2 id="bigH"></h2><p id="bigP"></p></div>
+
+<div id="touch" hidden>
+  <div id="joy"><i></i></div>
+  <button class="tb" id="tMenu" data-act="menu" type="button">☰</button>
+  <button class="tb" data-act="attack" type="button" style="right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(150px + env(safe-area-inset-bottom,0px))">Atk</button>
+  <button class="tb" data-act="heavy" type="button" style="right:calc(96px + env(safe-area-inset-right,0px));bottom:calc(190px + env(safe-area-inset-bottom,0px))">Hvy</button>
+  <button class="tb" data-act="roll" type="button" style="right:calc(96px + env(safe-area-inset-right,0px));bottom:calc(110px + env(safe-area-inset-bottom,0px))">Roll</button>
+  <button class="tb" data-act="block" type="button" style="right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(220px + env(safe-area-inset-bottom,0px))">Grd</button>
+  <button class="tb" data-act="use" type="button" style="right:calc(166px + env(safe-area-inset-right,0px));bottom:calc(110px + env(safe-area-inset-bottom,0px))">Item</button>
+  <button class="tb" data-act="cycle" type="button" style="right:calc(236px + env(safe-area-inset-right,0px));bottom:calc(110px + env(safe-area-inset-bottom,0px))">Next</button>
+  <button class="tb" data-act="lock" type="button" style="right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(290px + env(safe-area-inset-bottom,0px))">Lock</button>
+  <button class="tb" data-act="interact" type="button" style="right:calc(166px + env(safe-area-inset-right,0px));bottom:calc(190px + env(safe-area-inset-bottom,0px))">Use</button>
+</div>
+
+<div id="ui" hidden></div>
+
+<div id="loading" hidden>
+  <div class="lcard"><div class="lic" id="lIc"></div><div><h3 id="lName"></h3><p id="lDesc"></p></div></div>
+  <div class="lspin"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>
